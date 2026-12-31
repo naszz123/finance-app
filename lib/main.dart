@@ -10,7 +10,7 @@ void main() async {
   final databaseService = DatabaseService();
   await databaseService.initialize();
   
-  runApp(MyApp(databaseService));
+  runApp(MyApp(databaseService: databaseService));
 }
 
 class MyApp extends StatelessWidget {

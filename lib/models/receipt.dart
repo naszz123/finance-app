@@ -19,7 +19,7 @@ class Receipt {
     var itemsList = json['items'] as List;
     List<ReceiptItem> items = itemsList.map((item) {
       if (item is Map) {
-        return ReceiptItem.fromJson(item);
+        return ReceiptItem.fromJson(Map<String, dynamic>.from(item));
       }
       return ReceiptItem(name: 'Item', price: 0);
     }).toList();
