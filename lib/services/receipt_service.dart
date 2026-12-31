@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:path_provider/path_directory.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -59,7 +59,7 @@ class ReceiptService {
           style: pw.TextStyle(
             fontSize: 24,
             fontWeight: pw.FontWeight.bold,
-            color: const pw.Color(0xFF2C3E50),
+            color: pw.Color(0xFF2C3E50),
           ),
         ),
         pw.SizedBox(height: 8),
@@ -75,10 +75,10 @@ class ReceiptService {
           'Tanggal: ${_formatDate(receipt.date)}',
           style: pw.TextStyle(
             fontSize: 12,
-            color: const pw.Color(0xFF7F8C8D),
+            color: pw.Color(0xFF7F8C8D),
           ),
         ),
-        pw.Divider(thickness: 2, color: const pw.Color(0xFF2C3E50)),
+        pw.Divider(thickness: 2, color: pw.Color(0xFF2C3E50)),
       ],
     );
   }
@@ -108,7 +108,7 @@ class ReceiptService {
                   children: [
                     pw.Text(
                       item.name,
-                      style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.w500),
+                      style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
                     ),
                     if (item.quantity > 1)
                       pw.Text(
@@ -120,7 +120,7 @@ class ReceiptService {
               ),
               pw.Text(
                 'Rp ${_formatCurrency(item.totalPrice)}',
-                style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.w500),
+                style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
               ),
             ],
           ),
