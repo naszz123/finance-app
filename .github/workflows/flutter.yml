@@ -1,0 +1,37 @@
+name: Flutter CI/CD
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 🛠️ Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.22.0"
+          channel: "stable"
+
+      - name: 📥 Install dependencies
+        run: flutter pub get
+
+      - name: 🧪 Run Dart analysis
+        run: flutter analyze
+
+      - name: 📱 Build APK (release)
+        run: flutter build apk --release
+
+      - name: 📤 Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: finance-app-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
