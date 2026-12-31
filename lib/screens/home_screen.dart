@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../providers/transaction_provider.dart';
 import '../widgets/transaction_item.dart';
 import 'add_transaction_screen.dart';
 import '../models/transaction.dart';
