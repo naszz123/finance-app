@@ -1,0 +1,41 @@
+name: finance_app
+description: Aplikasi mobile keuangan sederhana untuk mencatat transaksi dan generate struk.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  provider: ^6.1.1
+  
+  # Database (Local Storage)
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  
+  # File & Path
+  path_provider: ^2.1.1
+  
+  # Share
+  share_plus: ^7.2.1
+  
+  # PDF Generation for Receipt
+  pdf: ^3.10.7
+  printing: ^5.11.1
+  
+  # Date Formatting
+  intl: ^0.18.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
