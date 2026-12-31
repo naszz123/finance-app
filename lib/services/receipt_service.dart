@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:path_provider/path_provider.dart';
+import 'package:path_provider/path_directory.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -59,13 +59,13 @@ class ReceiptService {
           style: pw.TextStyle(
             fontSize: 24,
             fontWeight: pw.FontWeight.bold,
-            color: PdfColors.blue800,
+            color: const pw.Color(0xFF2C3E50),
           ),
         ),
         pw.SizedBox(height: 8),
         pw.Text(
           receipt.shopName,
-          style: const pw.TextStyle(
+          style: pw.TextStyle(
             fontSize: 18,
             fontWeight: pw.FontWeight.bold,
           ),
@@ -73,12 +73,12 @@ class ReceiptService {
         pw.SizedBox(height: 4),
         pw.Text(
           'Tanggal: ${_formatDate(receipt.date)}',
-          style: const pw.TextStyle(
+          style: pw.TextStyle(
             fontSize: 12,
-            color: PdfColors.grey600,
+            color: const pw.Color(0xFF7F8C8D),
           ),
         ),
-        pw.Divider(thickness: 2, color: PdfColors.blue800),
+        pw.Divider(thickness: 2, color: const pw.Color(0xFF2C3E50)),
       ],
     );
   }
@@ -94,7 +94,7 @@ class ReceiptService {
           decoration: pw.BoxDecoration(
             border: pw.Border(
               bottom: pw.BorderSide(
-                color: index == receipt.items.length - 1 ? PdfColors.transparent : PdfColors.grey300,
+                color: index == receipt.items.length - 1 ? pw.Colors.transparent : pw.Color(0xFFBDC3C7),
                 width: 1,
               ),
             ),
@@ -108,19 +108,19 @@ class ReceiptService {
                   children: [
                     pw.Text(
                       item.name,
-                      style: const pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.w500),
+                      style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.w500),
                     ),
                     if (item.quantity > 1)
                       pw.Text(
                         '${item.quantity} x Rp ${_formatCurrency(item.price)}',
-                        style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey600),
+                        style: pw.TextStyle(fontSize: 12, color: pw.Color(0xFF7F8C8D)),
                       ),
                   ],
                 ),
               ),
               pw.Text(
                 'Rp ${_formatCurrency(item.totalPrice)}',
-                style: const pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.w500),
+                style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.w500),
               ),
             ],
           ),
@@ -133,7 +133,7 @@ class ReceiptService {
     return pw.Container(
       padding: const pw.EdgeInsets.all(16),
       decoration: pw.BoxDecoration(
-        color: PdfColors.blue50,
+        color: pw.Color(0xFFECF0F1),
         borderRadius: const pw.BorderRadius.all(pw.Radius.circular(8)),
       ),
       child: pw.Row(
@@ -144,7 +144,7 @@ class ReceiptService {
             style: pw.TextStyle(
               fontSize: 18,
               fontWeight: pw.FontWeight.bold,
-              color: PdfColors.blue800,
+              color: pw.Color(0xFF2C3E50),
             ),
           ),
           pw.Text(
@@ -152,7 +152,7 @@ class ReceiptService {
             style: pw.TextStyle(
               fontSize: 20,
               fontWeight: pw.FontWeight.bold,
-              color: PdfColors.blue800,
+              color: pw.Color(0xFF2C3E50),
             ),
           ),
         ],
@@ -164,8 +164,8 @@ class ReceiptService {
     return pw.Center(
       child: pw.Text(
         'Terima kasih atas kunjungan Anda!',
-        style: const pw.TextStyle(
-          color: PdfColors.grey600,
+        style: pw.TextStyle(
+          color: pw.Color(0xFF7F8C8D),
           fontSize: 12,
         ),
       ),
