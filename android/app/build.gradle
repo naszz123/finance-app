@@ -57,3 +57,15 @@ android {
 flutter {
     source = "../.."
 }
+
+// Some plugins pull kotlin-stdlib-jdk7/jdk8 1.7.x while the rest of the
+// graph uses kotlin-stdlib 1.8.x. In Kotlin 1.8 the JDK7/JDK8 classes were
+// merged into the main stdlib, which causes duplicate-class build failures.
+// Align every Kotlin stdlib artifact to one version.
+configurations.all {
+    resolutionStrategy.force(
+        "org.jetbrains.kotlin:kotlin-stdlib:1.8.10",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.10",
+        "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.10",
+    )
+}
