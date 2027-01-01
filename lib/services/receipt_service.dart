@@ -59,7 +59,7 @@ class ReceiptService {
           style: pw.TextStyle(
             fontSize: 24,
             fontWeight: pw.FontWeight.bold,
-            color: pw.Color(0xFF2C3E50),
+            color: PdfColor.fromInt(0xFF2C3E50),
           ),
         ),
         pw.SizedBox(height: 8),
@@ -75,10 +75,10 @@ class ReceiptService {
           'Tanggal: ${_formatDate(receipt.date)}',
           style: pw.TextStyle(
             fontSize: 12,
-            color: pw.Color(0xFF7F8C8D),
+            color: PdfColor.fromInt(0xFF7F8C8D),
           ),
         ),
-        pw.Divider(thickness: 2, color: pw.Color(0xFF2C3E50)),
+        pw.Divider(thickness: 2, color: PdfColor.fromInt(0xFF2C3E50)),
       ],
     );
   }
@@ -94,7 +94,7 @@ class ReceiptService {
           decoration: pw.BoxDecoration(
             border: pw.Border(
               bottom: pw.BorderSide(
-                color: index == receipt.items.length - 1 ? pw.Colors.transparent : pw.Color(0xFFBDC3C7),
+                color: index == receipt.items.length - 1 ? PdfColor.fromInt(0x00000000) : PdfColor.fromInt(0xFFBDC3C7),
                 width: 1,
               ),
             ),
@@ -113,7 +113,7 @@ class ReceiptService {
                     if (item.quantity > 1)
                       pw.Text(
                         '${item.quantity} x Rp ${_formatCurrency(item.price)}',
-                        style: pw.TextStyle(fontSize: 12, color: pw.Color(0xFF7F8C8D)),
+                        style: pw.TextStyle(fontSize: 12, color: PdfColor.fromInt(0xFF7F8C8D)),
                       ),
                   ],
                 ),
@@ -133,7 +133,7 @@ class ReceiptService {
     return pw.Container(
       padding: const pw.EdgeInsets.all(16),
       decoration: pw.BoxDecoration(
-        color: pw.Color(0xFFECF0F1),
+        color: PdfColor.fromInt(0xFFECF0F1),
         borderRadius: const pw.BorderRadius.all(pw.Radius.circular(8)),
       ),
       child: pw.Row(
@@ -144,7 +144,7 @@ class ReceiptService {
             style: pw.TextStyle(
               fontSize: 18,
               fontWeight: pw.FontWeight.bold,
-              color: pw.Color(0xFF2C3E50),
+              color: PdfColor.fromInt(0xFF2C3E50),
             ),
           ),
           pw.Text(
@@ -152,7 +152,7 @@ class ReceiptService {
             style: pw.TextStyle(
               fontSize: 20,
               fontWeight: pw.FontWeight.bold,
-              color: pw.Color(0xFF2C3E50),
+              color: PdfColor.fromInt(0xFF2C3E50),
             ),
           ),
         ],
@@ -165,7 +165,7 @@ class ReceiptService {
       child: pw.Text(
         'Terima kasih atas kunjungan Anda!',
         style: pw.TextStyle(
-          color: pw.Color(0xFF7F8C8D),
+          color: PdfColor.fromInt(0xFF7F8C8D),
           fontSize: 12,
         ),
       ),

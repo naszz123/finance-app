@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/transaction_provider.dart';
 import '../widgets/transaction_item.dart';
 import 'add_transaction_screen.dart';
+import 'receipt_screen.dart';
 import '../models/transaction.dart';
 
 class HomeScreen extends StatelessWidget {

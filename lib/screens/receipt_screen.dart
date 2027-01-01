@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:printing/printing.dart';
 import '../models/transaction.dart';
 import '../models/receipt.dart';
@@ -78,23 +77,6 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Gagal membagikan struk: $e')),
-        );
-      }
-    }
-  }
-
-  Future<void> _printReceipt() async {
-    if (_receiptPath == null) return;
-
-    try {
-      await Printing.sharePdf(
-        bytes: File(_receiptPath!).readAsBytesSync(),
-        filename: 'receipt_${widget.transaction.id}.pdf',
-      );
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal mencetak: $e')),
         );
       }
     }

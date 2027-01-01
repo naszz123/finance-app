@@ -61,7 +61,7 @@ class DatabaseService {
 // Hive Adapter for Transaction
 class TransactionAdapter extends TypeAdapter<Transaction> {
   @override
-  int typeId = 0;
+  final int typeId = 0;
 
   @override
   Transaction read(BinaryReader reader) {
